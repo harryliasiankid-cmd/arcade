@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Afterdark Arcade — three fair, accessible skill games with restrained score-based token rewards.">
+  <title>Afterdark Arcade — One More Run</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#games">Skip to the arcade games</a>
+  <div class="star-field" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <a class="brand" href="#top" aria-label="Afterdark Arcade home">
+      <span class="brand-mark"><i></i><i></i><i></i></span>
+      <span>AFTERDARK <b>ARCADE</b></span>
+    </a>
+    <nav aria-label="Primary navigation">
+      <a href="#all-games">Games</a>
+      <a href="#how">How it works</a>
+      <a href="#tokens">Rewards</a>
+    </nav>
+    <button class="wallet" id="walletButton" type="button" aria-label="View your earned token balance">
+      <span class="coin-mini">A</span>
+      <span><b id="tokenBalance">0</b> EARNED</span>
+    </button>
+  </header>
+
+  <main id="top">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="eyebrow"><span></span> THREE GAMES. ZERO ENTRY FEE.</p>
+        <h1 id="hero-title">ONE MORE<br><em>RUN.</em></h1>
+        <p class="hero-intro">Fast hands. Fair games. Your name on the machine. Choose two-key, one-key, or tap controls and earn a small token reward from your score.</p>
+        <div class="hero-actions">
+          <button class="button button-primary" id="heroPlay" type="button">PLAY A FREE RUN <span>→</span></button>
+          <a class="text-link" href="#all-games">SEE ALL GAMES <span>↓</span></a>
+        </div>
+        <div class="trust-row" aria-label="Game facts">
+          <span><b>3</b> control styles</span>
+          <span><b>0</b> tokens to play</span>
+          <span><b>3</b> token reward cap</span>
+        </div>
+      </div>
+
+      <div class="cabinet-wrap" id="games">
+        <div class="cabinet-glow" aria-hidden="true"></div>
+        <div class="game-tabs" role="group" aria-label="Choose an arcade game">
+          <button class="game-tab is-active" type="button" data-game="neon" aria-pressed="true"><span>01</span> NEON HOP <small>2 KEYS</small></button>
+          <button class="game-tab" type="button" data-game="whack" aria-pressed="false"><span>02</span> WHACK-A-GLOW <small>1 KEY</small></button>
+          <button class="game-tab" type="button" data-game="power" aria-pressed="false"><span>03</span> POWER STOP <small>1 KEY</small></button>
+        </div>
+
+        <div class="cabinet">
+          <div class="cabinet-top">
+            <span class="bulb b1"></span><span class="bulb b2"></span><span class="bulb b3"></span><span class="bulb b4"></span><span class="bulb b5"></span>
+            <p id="marqueeTop">NEON</p>
+            <h2 id="marqueeTitle">HOP!</h2>
+            <small id="marqueeTagline">STAY ALIVE. STACK POINTS.</small>
+          </div>
+
+          <div class="screen-bezel">
+            <div class="screen-header">
+              <span>SCORE <b id="score" aria-live="polite">0000</b></span>
+              <span>BEST <b id="bestScore">0000</b></span>
+            </div>
+            <div class="game-screen" id="gameScreen">
+              <canvas id="gameCanvas" width="420" height="500" tabindex="0" aria-label="Neon Hop game area. Use left and right arrow keys or tap either side."></canvas>
+
+              <div class="screen-overlay is-visible" id="startOverlay">
+                <div class="game-symbol" id="gameSymbol" aria-hidden="true">◆</div>
+                <p class="overlay-kicker">READY WHEN YOU ARE</p>
+                <h3 id="challengeTitle">DODGE<br>EVERYTHING.</h3>
+                <p id="gameInstructions">Move left and right. Thread the gaps. The longer you last, the faster it gets.</p>
+                <button class="screen-button" id="startButton" type="button">START FREE RUN</button>
+                <small id="controlHint">ARROW KEYS / A + D / TAP EITHER SIDE</small>
+              </div>
+
+              <div class="screen-overlay game-over" id="gameOverOverlay" aria-live="assertive">
+                <p class="overlay-kicker">RUN OVER</p>
+                <h3 id="lossMessage">THAT WAS<br>EMBARRASSING.</h3>
+                <div class="final-score"><span>SCORE</span><b id="finalScore">0</b></div>
+                <div class="token-earned"><b id="tokenReward">+0</b><span>TOKENS EARNED</span></div>
+                <p id="recordMessage">Your best is still waiting.</p>
+                <button class="screen-button" id="retryButton" type="button">RUN IT BACK — FREE</button>
+                <button class="ghost-screen-button" id="closeGameOver" type="button">CHOOSE ANOTHER GAME</button>
+              </div>
+            </div>
+            <div class="scanlines" aria-hidden="true"></div>
+          </div>
+
+          <div class="cabinet-controls">
+            <div class="machine-record">
+              <small>MACHINE RECORD</small>
+              <strong id="machineRecord">0000</strong>
+            </div>
+            <div class="controls-center">
+              <div class="joystick"><span></span></div>
+              <div class="control-buttons"><i></i><i></i></div>
+            </div>
+            <div class="token-slot"><span>EARN UP TO 3</span><i></i></div>
+          </div>
+        </div>
+        <p class="cabinet-caption"><span></span> FREE PLAY · SCORE-BASED REWARDS</p>
+      </div>
+    </section>
+
+    <section class="ticker" aria-label="Arcade announcements">
+      <div class="ticker-track">
+        <span>THREE WAYS TO PLAY</span><i>✦</i><span>NO FAKE ODDS</span><i>✦</i><span>FREE RUNS</span><i>✦</i><span>MAX 3 TOKENS PER RUN</span><i>✦</i>
+        <span>THREE WAYS TO PLAY</span><i>✦</i><span>NO FAKE ODDS</span><i>✦</i><span>FREE RUNS</span><i>✦</i><span>MAX 3 TOKENS PER RUN</span><i>✦</i>
+      </div>
+    </section>
+
+    <section class="section game-library" id="all-games" aria-labelledby="games-title">
+      <div class="section-heading">
+        <p class="eyebrow"><span></span> PICK YOUR CONTROL STYLE</p>
+        <h2 id="games-title">MORE GAMES.<br><em>LESS FUSS.</em></h2>
+        <p>Every game works with touch and a keyboard. Whack-a-Glow and Power Stop need just one key, and no game depends on color alone.</p>
+      </div>
+      <div class="game-card-grid">
+        <article class="game-card neon-card">
+          <span class="game-number">01 / TWO-KEY</span>
+          <div class="game-card-icon" aria-hidden="true">◆</div>
+          <h3>NEON HOP</h3>
+          <p>Move left or right and survive the incoming walls. Best for players who want a faster challenge.</p>
+          <p class="controls-label">← → &nbsp; A D &nbsp; LEFT/RIGHT TAP</p>
+          <button class="load-game" type="button" data-select-game="neon">LOAD NEON HOP →</button>
+        </article>
+        <article class="game-card whack-card">
+          <span class="game-number">02 / ONE-KEY</span>
+          <div class="game-card-icon" aria-hidden="true">●</div>
+          <h3>WHACK-A-GLOW</h3>
+          <p>Press when the striped target appears. Misses never remove points, and any key or screen tap works.</p>
+          <p class="controls-label">ANY KEY &nbsp; ANY TAP</p>
+          <button class="load-game" type="button" data-select-game="whack">LOAD WHACK-A-GLOW →</button>
+        </article>
+        <article class="game-card power-card">
+          <span class="game-number">03 / ONE-KEY</span>
+          <div class="game-card-icon" aria-hidden="true">▲</div>
+          <h3>POWER STOP</h3>
+          <p>Stop the moving marker near the center. Five relaxed rounds, with shape and position cues.</p>
+          <p class="controls-label">SPACE / ENTER &nbsp; ANY TAP</p>
+          <button class="load-game" type="button" data-select-game="power">LOAD POWER STOP →</button>
+        </article>
+      </div>
+    </section>
+
+    <section class="section how-section" id="how" aria-labelledby="how-title">
+      <div class="section-heading">
+        <p class="eyebrow"><span></span> NO FINE PRINT. NO FUNNY BUSINESS.</p>
+        <h2 id="how-title">PLAY FAIR.<br><em>EARN SLOW.</em></h2>
+        <p>Runs are free. Your score—not a purchase or mystery algorithm—decides whether you earn a small token reward.</p>
+      </div>
+      <div class="step-grid">
+        <article class="step-card yellow">
+          <span class="step-number">01</span>
+          <div class="step-icon coin-stack" aria-hidden="true"><i></i><i></i><i></i></div>
+          <h3>PLAY FOR FREE</h3>
+          <p>Choose a control style and start. No token is removed from your balance.</p>
+        </article>
+        <article class="step-card blue">
+          <span class="step-number">02</span>
+          <div class="step-icon claw" aria-hidden="true"><i></i></div>
+          <h3>BUILD A SCORE</h3>
+          <p>Every point counts. Clear rules and visible cues keep each run skill-based.</p>
+        </article>
+        <article class="step-card pink">
+          <span class="step-number">03</span>
+          <div class="step-icon crown" aria-hidden="true">♛</div>
+          <h3>EARN A LITTLE</h3>
+          <p>High scores pay only a few tokens. The hard limit is three tokens per run.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section record-section" aria-labelledby="records-title">
+      <div class="records-copy">
+        <p class="eyebrow"><span></span> THE MACHINE REMEMBERS</p>
+        <h2 id="records-title">NO ONE CARES<br>YOU <em>ALMOST</em> WON.</h2>
+        <p>Each game keeps its own best score in this browser. Switch games and the machine switches records with you.</p>
+        <button class="button button-secondary" id="recordsPlay" type="button">CHASE THE RECORD →</button>
+      </div>
+      <div class="leaderboard-machine">
+        <div class="leaderboard-title"><span>✦</span> <b class="board-game-name" id="boardGameName">NEON HOP</b> <span>✦</span><small>ALL-TIME MACHINE RECORDS</small></div>
+        <ol id="leaderboard">
+          <li><span>01</span><b>RAY</b><strong>0247</strong></li>
+          <li><span>02</span><b>HEX</b><strong>0198</strong></li>
+          <li><span>03</span><b>JUN</b><strong>0142</strong></li>
+          <li><span>04</span><b>MIA</b><strong>0096</strong></li>
+          <li><span>05</span><b>YOU?</b><strong>----</strong></li>
+        </ol>
+        <div class="leaderboard-footer"><span>LOCAL RECORDS</span><span>ONE BOARD PER GAME</span></div>
+      </div>
+    </section>
+
+    <section class="section tokens-section" id="tokens" aria-labelledby="tokens-title">
+      <div class="token-heading">
+        <div>
+          <p class="eyebrow"><span></span> SCORES IN. TOKENS OUT.</p>
+          <h2 id="tokens-title">SMALL REWARDS.<br><em>HARD CAP.</em></h2>
+        </div>
+        <p>The reward curve is intentionally slow. Even an excellent score earns no more than three tokens in one run.</p>
+      </div>
+      <div class="reward-grid" aria-label="Score to token reward table">
+        <article class="reward-card"><span>0–24</span><small>POINTS</small><strong>+0</strong><p>TOKENS</p></article>
+        <article class="reward-card"><span>25–74</span><small>POINTS</small><strong>+1</strong><p>TOKEN</p></article>
+        <article class="reward-card"><span>75–149</span><small>POINTS</small><strong>+2</strong><p>TOKENS</p></article>
+        <article class="reward-card capped"><span>150+</span><small>POINTS</small><strong>+3</strong><p>TOKENS — MAX</p></article>
+      </div>
+      <p class="prototype-note">Tokens and best scores are saved locally on this device. Runs are always free.</p>
+    </section>
+
+    <section class="final-cta">
+      <div class="burst" aria-hidden="true"></div>
+      <p>YOU'VE SCROLLED THIS FAR.</p>
+      <h2>NOW PROVE YOU CAN <em>PLAY.</em></h2>
+      <button class="button button-primary" id="finalPlay" type="button">START A FREE RUN <span>→</span></button>
+    </section>
+  </main>
+
+  <footer>
+    <a class="brand footer-brand" href="#top"><span class="brand-mark"><i></i><i></i><i></i></span><span>AFTERDARK <b>ARCADE</b></span></a>
+    <p>ACCESSIBLE SKILL GAMES FOR RESTLESS PEOPLE.</p>
+    <span>© 2026 AFTERDARK ARCADE</span>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="script.js"></script>
+</body>
+</html>
